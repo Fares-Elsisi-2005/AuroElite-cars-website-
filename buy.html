@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>تفاصيل السيارة - أوتو إيليت</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body {
+      font-family: 'Cairo', sans-serif;
+      background: #f9f9f9;
+      color: #333;
+      line-height: 1.7;
+      direction: rtl;
+    }
+    header {
+      background: #1a1a1a;
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+    header h1 { font-size: 2.3rem; color: #ff3535; }
+    .back-btn {
+      display: inline-block;
+      background: #ff3535;
+      color: white;
+      padding: 10px 24px;
+      border-radius: 6px;
+      text-decoration: none;
+      margin-top: 15px;
+    }
+    main {
+      max-width: 1100px;
+      margin: 40px auto;
+      padding: 0 20px;
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+      overflow: hidden;
+    }
+    .car-detail {
+      display: flex;
+      gap: 40px;
+      padding: 40px;
+    }
+    .car-detail img {
+      width: 50%;
+      max-height: 500px;
+      object-fit: cover;
+      border-radius: 10px;
+    }
+    .info { flex: 1; padding: 20px 0; }
+    .info h1 { font-size: 2.4rem; margin-bottom: 20px; color: #1a1a1a; }
+    .info .price { font-size: 2.2rem; color: #ff3535; font-weight: bold; margin: 20px 0; }
+    .info p { font-size: 1.15rem; color: #555; margin-bottom: 15px; }
+    .buy-btn {
+      background: #ff3535;
+      color: white;
+      border: none;
+      padding: 16px 50px;
+      font-size: 1.3rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-family: 'Cairo', sans-serif;
+      transition: all 0.3s;
+      margin-top: 10px;
+    }
+    .buy-btn:hover { background: #e64141; transform: translateY(-3px); }
+    footer {
+      background: #1a1a1a;
+      color: white;
+      text-align: center;
+      padding: 30px;
+      margin-top: 60px;
+    }
+    @media (max-width: 768px) {
+      .car-detail { flex-direction: column; }
+      .car-detail img { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>معرض أوتو إيليت</h1>
+    <a href="index.html" class="back-btn">العودة إلى الرئيسية</a>
+  </header>
+
+  <main id="carDetail"></main>
+
+  <footer>
+    <p>© ٢٠٢٥ معرض أوتو إيليت. جميع الحقوق محفوظة.</p>
+    <p>الهاتف: +٢٠ ١٢٣ ٤٥٦ ٧٨٩٠ | البريد: info@autoelite.com</p>
+  </footer>
+
+  <script>
+   const cars = [
+      { id:1,  name:"بي إم دبليو M4 كومبيتيشن",    price:"٨٩,٠٠٠ دولار",   img:"./images/car1.jpg", category:"sports" },
+      { id:2,  name:"مرسيدس-أي أم جي جي تي",        price:"١٣٢,٠٠٠ دولار",  img:"./images/car2.jpg", category:"sports" },
+      { id:3,  name:"بورش 911 توربو إس",             price:"١٩٩,٠٠٠ دولار",  img:"./images/car3.png", category:"sports" },
+      { id:4,  name:"أودي RS Q8",                    price:"١٤٥,٠٠٠ دولار",  img:"./images/car4.png", category:"suv" },
+      { id:5,  name:"رولز رويس فانتوم",              price:"٥٨٠,٠٠٠ دولار",  img:"./images/car5.jpg", category:"luxury" },
+      { id:6,  name:"تسلا موديل S Plaid",            price:"١٢٩,٠٠٠ دولار",  img:"./images/car6.png", category:"electric" },
+      { id:7,  name:"لامبورغيني أوروس",              price:"٢٢٥,٠٠٠ دولار",  img:"./images/car7.png", category:"suv" },
+      { id:8,  name:"فيراري SF90 Stradale",           price:"٦٢٠,٠٠٠ دولار",  img:"./images/car8.png", category:"sports" },
+      { id:9,  name:"بي إم دبليو i7",                price:"١٦٨,٠٠٠ دولار",  img:"./images/car9.png", category:"electric" },
+      { id:10, name:"مرسيدس S-Class 2024",            price:"١١٥,٠٠٠ دولار",  img:"./images/car10.jpg", category:"luxury" },
+      { id:11, name:"رانج روفر فيلار",               price:"٩٨,٠٠٠ دولار",   img:"./images/car11.jpg", category:"suv" },
+      { id:12, name:"أودي e-tron GT",                price:"١٠٢,٠٠٠ دولار",  img:"./images/car12.jpg", category:"electric" },
+      { id:13, name:"مازيراتي MC20",                 price:"٢١٠,٠٠٠ دولار",  img:"./images/car1.jpg", category:"sports" },
+      { id:14, name:"لكزس LS 500h",                  price:"٩٥,٠٠٠ دولار",   img:"./images/car4.png", category:"sedan" },
+      { id:15, name:"أستون مارتن DB12",              price:"٢٤٥,٠٠٠ دولار",  img:"./images/car5.jpg", category:"luxury" },
+      { id:16, name:"كاديلاك إسكاليد 2024",          price:"١٠٥,٠٠٠ دولار",  img:"./images/car6.png", category:"suv" },
+      { id:17, name:"تويوتا كراون أثلون",            price:"٥٩,٠٠٠ دولار",   img:"./images/car7.png", category:"sedan" },
+      { id:18, name:"هيونداي آيونيك 6",              price:"٤٨,٠٤ Dollar",   img:"./images/car8.png", category:"electric" },
+    ];
+    const urlParams = new URLSearchParams(window.location.search);
+    const carId = parseInt(urlParams.get("id"));
+    const car = cars.find(c => c.id === carId);
+
+    if (car) {
+      document.getElementById("carDetail").innerHTML = `
+        <div class="car-detail">
+          <img src="${car.img}" alt="${car.name}">
+          <div class="info">
+            <h1>${car.name}</h1>
+            <div class="price">${car.price}</div>
+            <p>سيارة فاخرة بأداء عالٍ وتصميم مميز. متوفرة الآن في معرض أوتو إيليت مع ضمان كامل وفحص معتمد.</p>
+            <p>للحجز أو معرفة المزيد من التفاصيل، تواصل معنا الآن.</p>
+            <button class="buy-btn" onclick="goToPayment()">اشترِ الآن</button>
+          </div>
+        </div>
+      `;
+    } else {
+      document.getElementById("carDetail").innerHTML = "<h2 style='text-align:center; padding:80px;'>السيارة غير موجودة</h2>";
+    }
+
+    function goToPayment() {
+      window.location.href = `payment.html?id=${carId}`;
+    }
+  </script>
+</body>
+</html>
